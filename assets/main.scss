@@ -37,30 +37,73 @@ $background-color: #f1f2ea;
 
   @include media-query($on-palm) {
     @include header-photo(70px);
-
-    .site-nav {
-      top: calc(#{70px + 9px} + var(--pull, 0px));
-      text-align: left;
-    }
   }
 }
 
-// Name as the title, with the tagline in smaller text underneath.
-.site-branding {
-  float: left;
+// Name on the left with the project links on the same line to the right,
+// and the tagline underneath. On phones the links drop to their own line
+// under the tagline.
+.site-masthead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "title   links"
+    "tagline tagline";
+  align-items: baseline;
+  column-gap: $spacing-unit;
   padding: 10px 0 12px;
+
+  @include media-query($on-palm) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "tagline"
+      "links";
+  }
 }
 
 .site-title {
+  grid-area: title;
   float: none;
-  display: block;
   line-height: 1.2;
 }
 
 .site-tagline {
+  grid-area: tagline;
   margin: 4px 0 0;
   font-size: $small-font-size;
   color: $grey-color-dark;
+}
+
+.site-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  row-gap: 4px;
+
+  @include media-query($on-palm) {
+    margin-top: 10px;
+  }
+
+  a {
+    color: $text-color;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: none;
+
+      .site-link-name {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.site-link-sub {
+  margin-left: 4px;
+  font-size: $small-font-size;
+  color: $grey-color;
 }
 
 .post-preview {

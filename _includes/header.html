@@ -32,6 +32,8 @@
           {%- for my_page in nav_pages -%}
             <a class="page-link" href="{{ my_page.url | relative_url }}">{{ my_page.title | escape }}</a>
           {%- endfor -%}
+          <a class="page-link" href="https://alan.fish/overcast">Overcast <span class="project-subtitle">(The Sky Anywhere)</span></a>
+          <a class="page-link" href="https://alan.fish/hop">Hop <span class="project-subtitle">(Physics Playground)</span></a>
         </div>
       </nav>
     {% endif %}

@@ -40,6 +40,7 @@ $background-color: #f1f2ea;
 
     .site-nav {
       top: calc(#{70px + 9px} + var(--pull, 0px));
+      text-align: left;
     }
   }
 }
